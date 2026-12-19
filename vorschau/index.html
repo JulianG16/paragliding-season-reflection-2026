@@ -1,0 +1,60 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg"><title>Vorschau</title>
+<style id="layout">body{font:18px system-ui;color:#113141;margin:8vw}</style>
+<body id="oben"><p>Private Vorschau · Bitte den vollständigen persönlichen Link öffnen.</p>
+<script type="module">
+const [secret]=location.hash.slice(1).split('/');
+if(/^[\w-]{43}$/.test(secret))start().catch(()=>document.body.textContent='Vorschau konnte nicht geladen werden. Bitte den vollständigen Link prüfen und neu laden.');
+async function start(){
+ const raw=Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ async function load(name){
+  const res=await fetch(name);if(!res.ok)throw Error('Download');
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+ }
+ const {pages,assets}=JSON.parse(new TextDecoder().decode(await load('data.bin')));
+ let urls=new Map(),observer;
+ function media(name){
+  if(!urls.has(name))urls.set(name,load(assets[name]).then(bytes=>URL.createObjectURL(new Blob([bytes],{type:name.endsWith('mp4')?'video/mp4':'image/jpeg'}))));
+  return urls.get(name)
+ }
+ function show(){
+  observer?.disconnect();
+  for(const p of urls.values())p.then(URL.revokeObjectURL.bind(URL)).catch(()=>{});
+  urls=new Map();
+  const [,file='index.html',anchor]=location.hash.slice(1).split('/');
+  if(!Object.hasOwn(pages,file))return;
+  const t=document.createElement('template');t.innerHTML=pages[file].split('<body id="oben">')[1].split('</body>')[0];
+  const root=t.content;
+  document.title=pages[file].match(/<title>(.*?)<\/title>/)[1];
+  document.documentElement.lang=file.startsWith('en-')?'en':'de';
+  document.querySelector('#layout').textContent=pages[file].split('<style id="layout">')[1].split('</style>')[0];
+  function display(el){
+   if(el.tagName==='IMG')media(el.dataset.asset).then(u=>el.src=u);
+   else media(el.dataset.poster).then(u=>el.poster=u)
+  }
+  observer=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){observer.unobserve(e.target);display(e.target)}}),{rootMargin:'450px'});
+  for(const el of root.querySelectorAll('img,video')){
+   el.dataset.asset=el.getAttribute('src');el.removeAttribute('src');
+   if(el.tagName==='VIDEO'){
+    el.dataset.poster=el.getAttribute('poster');el.removeAttribute('poster');
+    el.style.cursor='pointer';
+    el.addEventListener('click',async()=>{if(el.src)return;el.src=await media(el.dataset.asset);el.play().catch(()=>{})},{once:true})
+   }
+   observer.observe(el)
+  }
+  for(const a of root.querySelectorAll('a[href]')){
+   const ref=a.getAttribute('href');
+   if(ref.startsWith('https:')){a.rel='noreferrer';continue}
+   if(assets[ref]){
+    a.href='#';a.onclick=async e=>{e.preventDefault();const d=document.createElement('dialog');d.style='padding:0;border:0;background:#102b37';const im=new Image();im.style='display:block;max-width:93vw;max-height:90vh';im.src=await media(ref);d.append(im);document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()};continue
+   }
+   const [target,id]=ref.split('#');a.href='#'+secret+'/'+(target||file)+(id?'/'+id:'')
+  }
+  document.body.replaceChildren(root);window.scrollTo(0,0);if(anchor)document.getElementById(anchor)?.scrollIntoView()
+ }
+ window.addEventListener('hashchange',show);show()
+}
+</script></body></html>

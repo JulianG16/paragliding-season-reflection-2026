@@ -105,4 +105,35 @@ h1{font-size:clamp(2rem,8vw,3.8rem);hyphens:auto;overflow-wrap:anywhere}
 .reading .storybilder a:only-child{max-width:440px;margin:auto;background:none}
 .reading .clips figure img{height:auto;max-height:420px;object-fit:contain}
 .reading .clips figure.hoch{max-width:100%;margin:0}
-.reading figure.hoch:has([href="hochzeit.jpg"]){max-width:min(100%,42vh,410px)}
+.reading figure.hoch:has([href='hochzeit.jpg']){max-width:min(100%,42vh,410px)}
+
+/* Keep the header, gallery and navigation within narrow mobile viewports. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero nav,.foot,.steps,.entry,.entry>span,.index>div,.storybilder a{min-width:0}
+.hero nav .brand,.foot .brand,.language,.toc,.go{flex-shrink:0;white-space:nowrap}
+.entry b,.steps a,.intro,.question,.reading h2{overflow-wrap:anywhere;hyphens:auto}
+.entry img{flex:none}
+.hero>img{display:block}
+.reading .storybilder img{min-width:0;max-width:100%}
+@media(max-width:760px){
+ .hero,.hero.home{padding-inline:0}
+ .hero nav,.hero .copy{margin-inline:6%}
+ .hero>img{width:100%;margin-inline:0}
+ .hero nav{flex-wrap:wrap;row-gap:12px}
+ .foot{flex-wrap:wrap}
+ .hero nav .brand{margin-right:auto}
+ .hero .copy{padding-top:12px}
+ .reading .storybilder:has(>a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .storybilder a{align-self:stretch}
+ .reading .storybilder img{max-height:36vw}
+ .steps a{min-width:0}
+}
+@media(max-width:420px){
+ .hero nav{gap:8px}
+ .hero nav .brand{font-size:.61rem;letter-spacing:.07em}
+ .hero nav .brand svg{width:33px}
+ .toc,.language{font-size:.74rem}
+ .language{padding:5px 8px}
+ .language svg{width:15px}
+}
+@media(max-width:355px){.hero nav .language svg{display:none}.hero nav .brand svg{width:27px}}
