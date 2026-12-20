@@ -1,5 +1,5 @@
-# Meine Gleitschirmsaison 2026
+# My 2026 Paragliding Season
 
-In 14 kurzen Kapiteln erzähle ich von besonderen Flügen, Leistungsdruck und Entscheidungen, die ich heute anders treffen würde.
+In 14 short chapters, I look back on memorable flights, the pressure to perform and decisions I’d make differently today.
 
-[Auf Deutsch lesen](https://juliang16.github.io/paragliding-season-reflection-2026/) · [Read in English](https://juliang16.github.io/paragliding-season-reflection-2026/en-index.html)
+[Read in English](https://juliang16.github.io/paragliding-season-reflection-2026/en-index.html) · [Read in German](https://juliang16.github.io/paragliding-season-reflection-2026/)
