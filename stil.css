@@ -68,7 +68,7 @@ h1{font-size:clamp(2rem,8vw,3.8rem);hyphens:auto;overflow-wrap:anywhere}
 .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:2em 0}
 .clips figure{margin:0}
 .clips video{display:block;width:100%;aspect-ratio:9/16;background:#102b37}
-@media(min-width:950px){.reading figure:not(.hoch):not(.clips figure){margin-inline:-8%}}
+@media(min-width:950px){.reading figure:not(.hoch):not(.clips figure){margin-inline:auto}}
 @media(max-width:600px){.clips{grid-template-columns:1fr;max-width:min(100%,43vh);margin-inline:auto;gap:26px}}
 .hero,.hero.home{display:grid;grid-template-columns:42% 54%;grid-template-areas:"nav nav" "copy image";align-items:center;min-height:0;padding-bottom:clamp(28px,4vw,70px);background:#102b37;gap:0 4%}
 .hero:before{display:none}
@@ -137,3 +137,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .language svg{width:15px}
 }
 @media(max-width:355px){.hero nav .language svg{display:none}.hero nav .brand svg{width:27px}}
+.reading figcaption{text-align:center;text-wrap:pretty}.reading figure img,.reading figure video{margin-inline:auto}
+article.reading figure:has(>a>img),article.reading figure.hoch:has(>a>img){margin:2rem auto;max-width:100%;width:100%}
+.reading figure>a>img{max-height:min(72vh,680px);width:100%;object-fit:contain}
+.reading figure>a{display:block}
+.reading .paar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:2rem auto}
+.reading .paar figure:has(>a>img){margin:0}
+.reading .paar figure>a>img{height:clamp(154px,23vw,245px)}
+@media(max-width:680px){.reading .paar{display:block}.reading .paar figure:has(>a>img){margin:2rem auto}.reading .paar figure>a>img{height:auto}}
+.reading figcaption{text-align:center}.reading .storybilder:has(>a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:680px){
+  .reading .storybilder,.reading .storybilder:has(>a:nth-child(3):last-child),.reading .clips,.reading .paar{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+  .reading .storybilder a{background:none}
+  .reading .storybilder img,.reading .clips figure img{height:auto;max-height:min(72vh,680px);object-fit:contain}
+  .reading .clips:has(img){max-width:100%}
+  .reading .clips:has(video){max-width:min(100%,43vh);margin-inline:auto}
+  .reading .paar figure:has(>a>img){margin:0}
+  }
