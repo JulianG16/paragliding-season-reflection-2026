@@ -49,7 +49,7 @@ async function start(){
    const ref=a.getAttribute('href');
    if(ref.startsWith('https:')){a.rel='noreferrer';continue}
    if(assets[ref]){
-    a.href='#';a.onclick=async e=>{e.preventDefault();const d=document.createElement('dialog');d.style='padding:0;border:0;background:#102b37';const im=new Image();im.style='display:block;max-width:93vw;max-height:90vh';im.src=await media(ref);d.append(im);document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()};continue
+    a.href='#';a.onclick=async e=>{e.preventDefault();const d=document.createElement('dialog');d.style='padding:0;border:0;background:#102b37';const im=new Image();im.style='display:block;max-width:93vw;max-height:90vh';if(ref==='motiv-06-06.jpg')im.style.cssText+=';height:min(90dvh,165vw);width:auto;aspect-ratio:887/1576;object-fit:cover';im.src=await media(ref);d.append(im);document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()};continue
    }
    const [target,id]=ref.split('#');a.href='#'+secret+'/'+(target||file)+(id?'/'+id:'')
   }
