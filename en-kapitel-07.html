@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><style id="layout">:root{--ink:#112f39;--paper:#fbfaf6;--teal:#086760;--warm:#be482d;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;--edge:max(6vw,(100vw - 1200px)/2)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 1rem/1.5 var(--sans)}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #efa458;outline-offset:5px}
+.hero{isolation:isolate;position:relative;background:#173541;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--edge);min-height:clamp(470px,64svh,810px)}
+.hero.home{min-height:clamp(535px,76svh,930px)}
+.hero>img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%);z-index:-2}
+.hero:before{content:'';z-index:-1;background:linear-gradient(180deg,#071d319c,transparent 28%,transparent 38%,#071c2b54 59%,#071b2be6),linear-gradient(55deg,#0d253866,transparent 55%)}
+nav,.brand,.toc,.go,.foot,.entry{display:flex;align-items:center;text-decoration:none}
+nav,.foot{justify-content:space-between;gap:12px}
+nav{padding:clamp(18px,3vw,42px) 0}
+.brand,.label,small{font:650 .78rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.16em}
+.brand{gap:14px;letter-spacing:.19em}
+.brand svg{width:63px;height:auto}
+.toc{gap:10px;font-size:.96rem;font-weight:600}
+.toc svg{width:21px}
+.copy{padding:140px 0 clamp(40px,6vh,85px)}
+.label{display:flex;align-items:center;gap:14px}
+.label:before{content:'';background:#f07a51;width:38px;height:4px}
+h1,h2,h3{font-family:var(--sans);font-weight:550;letter-spacing:-.043em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5vw,5.2rem);max-width:23ch;margin:18px 0 0}
+.home h1{font-size:clamp(3rem,6.6vw,6.6rem);font-weight:500;line-height:1.02}
+.go{gap:12px;margin-top:30px;width:max-content;font-weight:600;border-bottom:1px solid #ffffff92;padding-bottom:5px}
+.go span,.arr{font:normal 1.4rem/1 var(--sans);transition:transform .2s}
+.go:hover span,.entry:hover .arr{transform:translateX(4px)}
+.index{padding:clamp(46px,6vw,94px) var(--edge);display:grid;grid-template-columns:31% 1fr;gap:8%}
+h2{font-size:clamp(2rem,3vw,3rem);margin:0 0 20px}
+.intro p,.reading{font:400 1.22rem/1.7 Georgia,serif}
+.intro p{color:#39545b;max-width:34ch}
+.entry{gap:clamp(12px,2vw,28px);border-bottom:1px solid #b9c9c8;padding:18px 0}
+.entry:first-child{padding-top:0}
+.entry img{width:clamp(88px,9vw,145px);aspect-ratio:1.5;object-fit:cover;object-position:var(--pos)}
+.entry small{color:var(--warm);display:block;letter-spacing:.12em;font-size:.7rem;margin-bottom:4px}
+.entry b{font-size:clamp(1.02rem,1.45vw,1.33rem);font-weight:600;line-height:1.28;display:block;letter-spacing:-.02em}
+.arr{margin-left:auto;color:var(--teal)}
+.entry:hover b,.toc:hover,.brand:hover{text-decoration:underline}
+.reading,.steps,.question{width:min(88%,700px);margin:0 auto}
+.reading{padding:clamp(30px,5vw,70px) 0 15px;font-size:clamp(1.14rem,1.6vw,1.32rem);overflow-wrap:anywhere;hyphens:auto}
+.reading :first-child{margin-top:0}
+.reading h2{font-size:1.65em;margin:1.8em 0 .6em}
+.reading a,.reading strong{color:var(--teal)}
+.reading p{margin:0 0 1.15em}
+table{width:100%;border-collapse:collapse;font:500 1rem/1.5 var(--sans);margin-bottom:2em}
+td{padding:12px;border-bottom:1px solid #bfd2ce}td+td{text-align:right}tr:first-child{background:#e2eeea;font-weight:bold}
+.question{border-top:1px solid #bacbc8;margin-top:20px;padding:36px 0}
+.question small{color:var(--warm)}
+.question h2{margin:12px 0;font-size:clamp(1.7rem,3vw,2.4rem)}
+.steps{display:flex;justify-content:space-between;gap:20px;padding:20px 0 54px}
+.steps a{flex:1;color:var(--teal);text-decoration:none}.steps a:last-child{text-align:right}.steps small{display:block;color:#546969;margin-bottom:5px}
+footer{padding:45px var(--edge);background:#102b37;color:#f7f8f4}
+footer p{max-width:540px;color:#c3d8d8;margin:18px 0 0}
+footer a{color:white}
+@media(max-width:760px){
+.index{display:block}.intro p{max-width:none;margin-bottom:32px}
+.hero.home{min-height:76svh}.hero{min-height:56svh}
+.home h1{font-size:clamp(2rem,9.95vw,4.4rem);line-height:1.1}
+h1{font-size:clamp(2rem,8vw,3.8rem);hyphens:auto;overflow-wrap:anywhere}
+.brand{font-size:.64rem;gap:8px;letter-spacing:.11em}.brand svg{width:46px}.toc{font-size:.84rem;gap:6px}
+.copy{padding:165px 0 38px}.label{font-size:.68rem}
+.entry img{width:22vw;aspect-ratio:1}.arr{font-size:1.1rem}
+.steps{flex-direction:column}.steps a:last-child{text-align:left}
+}
+.reading figure{margin:2em 0}
+.reading figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+.reading .hoch{max-width:min(100%,42vh);margin-inline:auto}
+.reading figcaption{font:500 .9rem/1.48 var(--sans);color:#445e64;padding:10px 0 0}
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:2em 0}
+.clips figure{margin:0}
+.clips video{display:block;width:100%;aspect-ratio:9/16;background:#102b37}
+@media(min-width:950px){.reading figure:not(.hoch):not(.clips figure){margin-inline:auto}}
+@media(max-width:600px){.clips{grid-template-columns:1fr;max-width:min(100%,43vh);margin-inline:auto;gap:26px}}
+.hero,.hero.home{display:grid;grid-template-columns:42% 54%;grid-template-areas:"nav nav" "copy image";align-items:center;min-height:0;padding-bottom:clamp(28px,4vw,70px);background:#102b37;gap:0 4%}
+.hero:before{display:none}
+.hero nav{grid-area:nav;gap:clamp(12px,2.4vw,35px)}
+.hero nav .brand{margin-right:auto}
+.language{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:.88rem;font-weight:650;border:1px solid #ffffff59;border-radius:22px;padding:7px 13px}
+.language:hover{background:#ffffff21}
+.hero>img{grid-area:image;position:static;object-fit:contain;object-position:center;height:auto;max-height:68svh;z-index:auto}
+.copy{grid-area:copy;padding:34px 0;min-width:0}
+.hero h1,.hero.home h1{font-size:clamp(2rem,4vw,3.8rem);hyphens:auto;overflow-wrap:anywhere;line-height:1.09}
+.entry img{object-fit:contain;object-position:center;background:#e6eeec}
+@media(max-width:760px){
+.hero,.hero.home{display:flex;align-items:stretch;padding-bottom:0}
+.copy{padding:16px 0 27px}
+.hero h1,.hero.home h1{font-size:clamp(1.86rem,8.5vw,3rem)}
+.hero>img{width:100vw;margin-inline:-6vw;max-height:59svh;order:3}
+.hero nav{gap:12px}.language{padding:5px 9px;font-size:.76rem;gap:4px}.language svg{width:17px}
+.toc svg{display:none}.brand{gap:6px;letter-spacing:.07em}.brand svg{width:38px}.toc{font-size:.77rem}.go{margin-top:16px}
+}
+@media(max-width:370px){.hero nav{gap:7px}.brand svg{width:30px}.brand{font-size:.57rem}}
+
+.reading figure.hoch:has(video){width:min(100%,34svh,360px);margin:2em auto;text-align:center}
+.reading figure.hoch video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#102b37}
+
+.skill-start{display:inline-flex;align-items:center;justify-content:center;gap:.8em;margin-top:12px;padding:.84em 1.2em;border-radius:2em;background:var(--teal);color:white;text-decoration:none;font:600 1rem/1.35 var(--sans);max-width:100%}
+.skill-start:hover,.skill-start:focus-visible{background:var(--ink)}
+.skill-start span:last-child{font-size:1.24em;line-height:1}
+@media(max-width:420px){.skill-start{font-size:.94rem;padding:.9em 1em}}
+
+.question .skill-start{display:flex;width:fit-content;margin:clamp(32px,5vw,48px) auto 0;text-align:center}
+.reading .storybilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,44%),1fr));gap:10px;margin:2rem auto 0}
+.storybilder a{background:#e8ebe6;display:grid;place-items:center}
+.storybilder img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;cursor:zoom-in}
+.reading .storybilder a:only-child{max-width:440px;margin:auto;background:none}
+.reading .clips figure img{height:auto;max-height:420px;object-fit:contain}
+.reading .clips figure.hoch{max-width:100%;margin:0}
+.reading figure.hoch:has([href='hochzeit.jpg']){max-width:min(100%,42vh,410px)}
+
+/* Keep the header, gallery and navigation within narrow mobile viewports. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero nav,.foot,.steps,.entry,.entry>span,.index>div,.storybilder a{min-width:0}
+.hero nav .brand,.foot .brand,.language,.toc,.go{flex-shrink:0;white-space:nowrap}
+.entry b,.steps a,.intro,.question,.reading h2{overflow-wrap:anywhere;hyphens:auto}
+.entry img{flex:none}
+.hero>img{display:block}
+.reading .storybilder img{min-width:0;max-width:100%}
+@media(max-width:760px){
+ .hero,.hero.home{padding-inline:0}
+ .hero nav,.hero .copy{margin-inline:6%}
+ .hero>img{width:100%;margin-inline:0}
+ .hero nav{flex-wrap:wrap;row-gap:12px}
+ .foot{flex-wrap:wrap}
+ .hero nav .brand{margin-right:auto}
+ .hero .copy{padding-top:12px}
+ .reading .storybilder:has(>a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .storybilder a{align-self:stretch}
+ .reading .storybilder img{max-height:36vw}
+ .steps a{min-width:0}
+}
+@media(max-width:420px){
+ .hero nav{gap:8px}
+ .hero nav .brand{font-size:.61rem;letter-spacing:.07em}
+ .hero nav .brand svg{width:33px}
+ .toc,.language{font-size:.74rem}
+ .language{padding:5px 8px}
+ .language svg{width:15px}
+}
+@media(max-width:355px){.hero nav .language svg{display:none}.hero nav .brand svg{width:27px}}
+.reading figcaption{text-align:center;text-wrap:pretty}.reading figure img,.reading figure video{margin-inline:auto}
+article.reading figure:has(>a>img),article.reading figure.hoch:has(>a>img){margin:2rem auto;max-width:100%;width:100%}
+.reading figure>a>img{max-height:min(72vh,680px);width:100%;object-fit:contain}
+.reading figure>a{display:block}
+.reading .paar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:2rem auto}
+.reading .paar figure:has(>a>img){margin:0}
+.reading .paar figure>a>img{height:clamp(154px,23vw,245px)}
+@media(max-width:680px){.reading .paar{display:block}.reading .paar figure:has(>a>img){margin:2rem auto}.reading .paar figure>a>img{height:auto}}
+.reading figcaption{text-align:center}.reading .storybilder:has(>a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:680px){
+  .reading .storybilder,.reading .storybilder:has(>a:nth-child(3):last-child),.reading .clips,.reading .paar{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+  .reading .storybilder a{background:none}
+  .reading .storybilder img,.reading .clips figure img{height:auto;max-height:min(72vh,680px);object-fit:contain}
+  .reading .clips:has(img){max-width:100%}
+  .reading .clips:has(video){max-width:min(100%,43vh);margin-inline:auto}
+  .reading .paar figure:has(>a>img){margin:0}
+  }
+.reading{--portrait-h:min(114vw,72svh,680px)}
+@media(min-width:681px){
+ article.reading .paar{--portrait-h:clamp(154px,23vw,245px)}
+ article.reading .clips:has(img){--portrait-h:420px}
+}
+article.reading .clips:has(video){display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;margin-inline:auto}
+article.reading figure:is(.hoch,.cobra,figure):has(>video){width:calc(var(--portrait-h) * 9 / 16);max-width:100%;margin-inline:auto}
+article.reading .clips:has(video)>figure{margin:0;flex:none}
+article.reading figure:is(.hoch,.cobra,figure):has(>video)>video,article.reading figure a img[data-portrait]{display:block;margin-inline:auto;width:auto;height:var(--portrait-h);max-height:none;max-width:100%;object-fit:contain}
+article.reading figure:is(.hoch,.cobra,figure):has(>video)>video{width:100%;aspect-ratio:9/16}
+article.reading figure a img[data-trim]{aspect-ratio:887/1576;object-fit:cover;object-position:50% 50%}
+dialog.photo-view img[src$="motiv-06-06.jpg"]{height:min(94dvh,170vw);width:auto;aspect-ratio:887/1576;object-fit:cover;object-position:50% 50%}
+</style><link rel="alternate" hreflang="de" href="kapitel-07.html"><title>Decisions and risk · Flying Season 2026</title><body id="oben"><header class="hero "><nav><a class="brand" href="en-index.html"><svg aria-hidden="true" viewBox="0 0 134 78" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 71L27 48 41 62 61 40 91 71 M77 29C80 2 121 -1 129 20Q103 9 77 29Z M81 28L108 43 125 20 M108 43l-1 6 7 3"/><circle cx="108" cy="42" r="3" fill="currentColor"/></svg>Flying Season 2026</a><a class="toc" href="en-index.html#kapitel">Chapters <svg aria-hidden="true" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h22M1 10h22M1 17h22"/></svg></a><a href="kapitel-07.html" class="language" hreflang="de" lang="de" aria-label="Auf Deutsch lesen"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>DE</a></nav><div class="copy"><div class="label">Chapter 07</div><h1>Decisions and risk</h1></div><img src="07.jpg" alt="Towering clouds over the mountains" fetchpriority="high"></header><main><article class="reading"><h2>Good outcome, good decision?</h2><p>My flight footage often shows me exactly how I reacted. What I was thinking ten minutes earlier never shows up on video.</p><figure><a href="motiv-07-02.jpg"><img loading="lazy" src="motiv-07-02.jpg" alt="A different flight near Bassano over Easter"></a><figcaption>A different flight near Bassano over Easter. On the Schio crossing I crossed paths with a competition gaggle. I wasn’t competing, but I got to fly with them for a while.</figcaption></figure><h2>A few more hours</h2><p>In August 2026 near Bassano the air felt like a pot boiling over. I kept thinking it might get smoother a little further on. I’d often experienced that before.</p><p>It was the first week of my summer holiday. I had plans in Switzerland afterwards and didn’t know whether I’d get to fly there. I wanted to log as many hours as possible beforehand. The prospect of smoother air was very convenient.</p><figure class=""><a href="wallis-wetter.jpg" aria-label="Enlarge photo · In the Valais on the Swiss leg of the trip."><img loading="lazy" src="wallis-wetter.jpg" alt="In the Valais on the Swiss leg of the trip."></a><figcaption>In the Valais on the Swiss leg of the trip.</figcaption></figure><p><strong>Would I have kept flying for as long if I’d known I could fly a long way in much nicer conditions the next day?</strong></p><p>I still find it hard to say whether I should have landed sooner. What surprises me most is how long it took me to ask myself <strong>whether I was still enjoying the flight at all.</strong></p><h2>Would I have done that on my own?</h2><p>In 2024 three of us were heading back towards Bassano, still east of the Piave. The other two were more experienced and flying higher-performance wings. I was thrilled to be keeping up. For a while I was even out in front.</p><p>At some point a large area fell into shade. The thermals weakened and we were getting closer to the valley floor. There were still plenty of landing options in that stretch.</p><p>I’d already picked out a large field with plenty of room to land. I flew on anyway, into terrain I couldn’t yet see. I was so caught up in the flow of pushing on and flying fast that I’d largely put out of my mind how few options I’d have left if I didn’t find another thermal.</p><p>There was no thermal. All I had left was a small patch of ground for an emergency landing. I was lucky to get down safely. One of the others landed in the large field I’d originally picked out. The other had landed even earlier.</p><figure class="hoch"><a href="landung.jpg" aria-label="Enlarge photo · The small patch of ground east of the Piave where I ended up landing in 2024."><img loading="lazy" src="landung.jpg" alt="The small patch of ground east of the Piave where I ended up landing in 2024." data-portrait></a><figcaption>The small patch of ground east of the Piave where I ended up landing in 2024.</figcaption></figure><p><strong>On my own, I doubt I’d have flown past that large field.</strong></p><p>A few times since then I’ve thought back to that flight and decided against flying on into unfamiliar terrain I couldn’t see into.</p><h2>What I want to learn from flights that go well</h2><p>Reading <a href="https://securite.jugarcia.fr/de/livre.html">Julien Garcia’s book</a> made me wonder how much the outcome colours my judgement of the decision that came before it. This is called <em>outcome bias</em>.</p><p>Suppose I’d found a thermal just beyond the large field. Would I even have mentioned in the debrief how little I knew about the terrain ahead? Or would I simply have celebrated getting away from so low?</p><p>And what if I’d got away with it a few times? Would I have flown past the next good landing field without a second thought? That’s what struck me about Marcel Dürr’s <a href="https://lu-glidz.blogspot.com/2026/07/ist-die-ausnahme-das-neue-normal.html">guest post on Lucian Haas’s blog Lu-Glidz</a> (in German). On <a href="https://fly-smarter.eu/en/?bereich=methode#methode">Fly Smarter</a>, he uses a valley crossing to show how he approaches decisions in flight.</p><p>After an incident I usually know exactly which few seconds I want to watch again. After a successful flight, the first challenge is noticing those moments at all.</p><p>In 2027 I want to look at individual decisions on those flights too. What did I know at the time? Why did I make that choice? What did I judge well and where did I get lucky?</p><p><strong>Which decision would I make differently today, even though things turned out fine at the time?</strong></p><figure><a href="motiv-07-04.jpg"><img loading="lazy" src="motiv-07-04.jpg" alt="The setting sun lights up the clouds from below."></a><figcaption>The setting sun lights up the clouds from below.</figcaption></figure></article><aside class="question" id="reflexion"><small>And you?</small><h2>Which decision would you make differently today?</h2><a class="skill-start" href="https://github.com/JulianG16/paragliding-season-reflection-skill#english"><span>Start your own reflection</span><span aria-hidden="true">↗</span></a></aside><div class="steps"><a href="en-kapitel-06.html"><small>← Previous</small>Safety and self-confidence</a><a href="en-index.html#kapitel">All chapters ↑</a></div></main><footer><div class="foot"><a class="brand" href="en-index.html"><svg aria-hidden="true" viewBox="0 0 134 78" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 71L27 48 41 62 61 40 91 71 M77 29C80 2 121 -1 129 20Q103 9 77 29Z M81 28L108 43 125 20 M108 43l-1 6 7 3"/><circle cx="108" cy="42" r="3" fill="currentColor"/></svg>Flying Season 2026</a><a href="#oben">Back to top ↑</a></div><p><a href="https://github.com/JulianG16/paragliding-season-reflection-skill#english">Start your own reflection</a></p></footer><script id="bilddialog">
+document.addEventListener('click', event => {
+ const link = event.target.closest('a[href$=".jpg"]');
+ if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !window.HTMLDialogElement) return;
+ event.preventDefault();
+ const dialog = document.createElement('dialog');
+ const close = document.createElement('button');
+ const photo = new Image();
+ const label = link.querySelector('img')?.alt || '';
+ dialog.className = 'photo-view';
+ dialog.setAttribute('aria-label', label || (document.documentElement.lang === 'de' ? 'Foto' : 'Photo'));
+ close.type = 'button';
+ close.textContent = '×';
+ close.setAttribute('aria-label', document.documentElement.lang === 'de' ? 'Schließen' : 'Close');
+ photo.alt = label;
+ photo.src = link.href;
+ dialog.append(photo,close);
+ document.body.append(dialog);
+ dialog.onclick = () => dialog.close();
+ dialog.onclose = () => {dialog.remove();link.focus({preventScroll:true})};
+ dialog.showModal();
+});
+</script>
+<style>
+html:has(dialog.photo-view[open]){overflow:hidden}
+dialog.photo-view{padding:0;border:0;background:#102b37;max-width:96vw;max-height:94dvh;cursor:zoom-out}
+dialog.photo-view::backdrop{background:rgba(5,18,24,.9)}
+dialog.photo-view img{display:block;width:auto;height:auto;max-width:96vw;max-height:94vh;max-height:94dvh;object-fit:contain}
+dialog.photo-view button{position:absolute;right:8px;top:8px;border:0;border-radius:50%;background:#102b37db;color:white;font:30px/44px system-ui;width:44px;height:44px;padding:0;cursor:pointer}
+</style>
+</body></html>
